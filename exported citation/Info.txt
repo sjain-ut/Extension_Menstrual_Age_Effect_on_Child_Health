@@ -6,3 +6,10 @@ You write	Output
 \citep[p.~45]{chari2017causal}	(Chari et al., 2017, p. 45)
 \citep{chari2017causal, usmani2020}	(Chari et al., 2017; Usmani, 2020)
 \citeyearpar{chari2017causal}	(2017)
+
+
+tectonic download in terminal:
+
+curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+sudo mv tectonic /usr/local/bin/
+tectonic --version
