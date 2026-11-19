@@ -8,6 +8,9 @@
 \usepackage{multicol}
 \usepackage{hyperref}
 \usepackage[authoryear,round]{natbib}
+\usepackage{setspace}
+\doublespacing
+
 
 \begin{document}
 
@@ -20,19 +23,71 @@ from India}
 
 \section{Introduction}
 The original paper by \citet{chariCausalEffectMaternal2017} explored the relationship between maternal age at marriage and child wellbeing in India. The study utilized a comprehensive dataset to analyze how the timing of maternal marriage impacts various aspects of child health and development. This extension aims to build upon their findings by incorporating additional data sources, refining the methodological approach, and using updated data on child wellbeing and maternal characteristics. Since factors like income and education can directly affect age of marriage, the authors have controlled for these variables by using the age of menarche as an instrument for age of marriage. The authors have also controlled for other variables like maternal education, household income, and access to healthcare, which can influence child wellbeing.\par
+Initially, his paper will update the regressions run by the original authors using the updated dataset, which provides more recent data on child wellbeing and maternal characteristics. The updated analysis will allow us to assess whether the findings from the original study hold true in a more recent context and whether there have been any changes in the relationship between maternal age at marriage and child wellbeing over time. Additionally, this extension will explore the potential heterogeneity in the causal effect of maternal age at marriage on child wellbeing across different regions of India, with a specific focus on North-East Indian States. \par
 The extension will focus on the following research question: What is the difference in the causal effect of maternal age at marriage on child well-being in North-East Indian States? The North-East region of India has unique socio-cultural and economic characteristics, specifically the prevalence of matrilineal systems in Khasi and Garo communities, that may influence the relationship between maternal age at marriage and child wellbeing \citep{mal_empowering_2024}. By examining this specific region, we aim to provide a more nuanced understanding of how maternal age at marriage affects child health outcomes in different contexts within India. However, the North-Eastern states of India have smaller populations and limited data availability, which may pose challenges in terms of sample size and representativeness. Additionally, the region's geographical separation from the rest of India has contributed to less attention to developmental policies and programs, which could weaken the effect of matrilineality that this extension aims to explore. The findings from this extension will contribute to the literature on maternal age at marriage and child wellbeing and may inform policy interventions aimed at improving child health outcomes in North-East India.
 
 \section{Data}
 For this study, the India Human Development Survey (IHDS) package will be used. The surveys are collected by the National Council of Applied Economic Research (NCAER) and the University of Maryland \citet{desai_india_2018}. The IHDS is a nationally representative, multi-topic survey that collects data on various aspects of human development, including health, education, employment, and social capital. The survey covers both rural and urban areas across all states and union territories of India. The IHDS provides a rich source of information for analyzing the relationship between maternal age at marriage and child wellbeing, as it includes detailed data on household characteristics, maternal health, child health outcomes, and socio-economic factors.\par
-The original authors used IHDS 1 conducted in 2005 \citep{Desai2008-si}. This extension will use both IHDS 1 and IHDS 2 conducted in 2011-12 \citep{Desai2018-uk}. The IHDS 2 survey provides updated information on child health outcomes, maternal characteristics, and household socio-economic status, allowing for a more comprehensive analysis of the relationship between maternal age at marriage and child wellbeing over time. By utilizing both waves of the IHDS, we can examine potential changes in the causal effect of maternal age at marriage on child wellbeing and assess whether the findings from the original study hold true in a more recent context.
+The original authors used IHDS 1 conducted in 2005 \citep{Desai2008-si}. This extension will use both IHDS 1 and IHDS 2 conducted in 2011-12 \citep{desai_india_2018}. The IHDS 2 survey provides updated information on child health outcomes, maternal characteristics, and household socio-economic status, allowing for a more comprehensive analysis of the relationship between maternal age at marriage and child wellbeing over time. By utilizing both waves of the IHDS, we can examine potential changes in the causal effect of maternal age at marriage on child wellbeing and assess whether the findings from the original study hold true in a more recent context. The main difference between the two datasets is that IHDS 2 has a larger sample size consisting of 33,595 women as compared to the 31,547 in IHDS 1. 
+
+
 
 \section{Methods}
+Six regressions will be run to analyze the relationship between maternal age at marriage and child wellbeing. The following regressions will be run to analyze the required relationships using both IHDS 1 and IHDS 2 datasets. Since the original paper used a 2 Stage Least Squares (2SLS) regression, this paper aims to employ the same method. A baseline OLS regression represented by the following equation will be run with IHDS 1 regressions being comparable to the original paper and IHDS 2 providing updated results; similarly,the instrumental variable regressions would run with the age of menarche as an instrument for age at marriage. 
 
+\subsection{Regression Equations}
+
+Throughout, $i$ indexes children, $j$ mothers, $d$ districts, $c$ castes and
+$t$ survey waves. $X_j$ contains the mother's age and height, $\sigma_d$ are
+district fixed effects and $\lambda_c$ are caste fixed effects. Standard
+errors are clustered at the primary sampling unit.
+
+\subsubsection{Replication (IHDS-I) and update (IHDS-II)}
+
+\textbf{First stage}
+\begin{equation}
+AgeMar_j = \pi\, Menarche_j + \gamma X_j + \sigma_d + \lambda_c + u_j
+\label{eq:fs}
+\end{equation}
+where $AgeMar_j$ is the age at marriage of mother $j$, $Menarche_j$ is her
+age at menarche (the instrument), and $u_j$ is the error term.
+
+\textbf{Second stage}
+\begin{equation}
+y_{ij} = \beta\, \widehat{AgeMar}_j + \gamma X_j + \theta\, ChildAge_{ij}
+         + \sigma_d + \lambda_c + \varepsilon_{ij}
+\label{eq:ss}
+\end{equation}
+where $y_{ij}$ is the outcome of child $i$ of mother $j$,
+$\widehat{AgeMar}_j$ is the predicted age at marriage from
+equation~\eqref{eq:fs}, $ChildAge_{ij}$ is the child's age (omitted for
+vaccinations), and $\varepsilon_{ij}$ is the error term. The OLS
+specification replaces $\widehat{AgeMar}_j$ with $AgeMar_j$.
+
+\subsubsection{North-East extension (IHDS-II)}
+\begin{equation}
+y_{ij} = \beta_1 \widehat{AgeMar}_j + \beta_2 \big(\widehat{AgeMar_j \times NE_j}\big)
+         + \gamma X_j + \theta\, ChildAge_{ij} + \sigma_d + \lambda_c + \varepsilon_{ij}
+\label{eq:ne}
+\end{equation}
+where $NE_j = 1$ if mother $j$ lives in a North-Eastern state. The two
+endogenous regressors are instrumented with $Menarche_j$ and
+$Menarche_j \times NE_j$. $\beta_1$ is the effect outside the North-East,
+$\beta_2$ the difference in the North-East, and $\beta_1 + \beta_2$ the
+total North-East effect. The $NE_j$ main effect is absorbed by $\sigma_d$.
+
+\subsubsection{Pooled IHDS-I and IHDS-II}
+\begin{equation}
+y_{ijt} = \beta_1 \widehat{AgeMar}_{jt} + \beta_2 \big(\widehat{AgeMar_{jt} \times NE_j}\big)
+          + \gamma X_{jt} + \theta\, ChildAge_{ijt} + \sigma_{dt} + \lambda_{ct} + \varepsilon_{ijt}
+\label{eq:pool}
+\end{equation}
+where $t \in \{2005, 2012\}$, and $\sigma_{dt}$ and $\lambda_{ct}$ are
+district-by-wave and caste-by-wave fixed effects. $\beta_1$ and $\beta_2$
+are constrained to be equal across waves.
 
 \section{Results}
-
-
-\newpage 
+ 
 \input{STATA_Results/Results/main/main_results.tex}
 
 \section{Discussion}

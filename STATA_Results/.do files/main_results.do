@@ -45,8 +45,8 @@ capture log close
 *------------------------------------------------------------------------------
 * 0. Paths and options
 *------------------------------------------------------------------------------
-global root  "C:/Users/MDW522-CAF.ICICLE/Downloads/.dta_files"
-global ihds1 "$root/IHDS1/IHDS1_dtafile"   // 22626-0001, -0002, -0006
+global root  "C:/Users/MDW509-CAF/Documents/GitHub/Extension_Menstrual_Age_Effect_on_Child_Health/.dta_files"
+global ihds1 "$root/IHDS1/IHDS1_dtafiles"   // 22626-0001, -0002, -0006
 global ihds2 "$root/IHDS2"                 // 36151-0001, -0003, -0004
 global out   "$root/output"
 global build "$out/build"
@@ -539,5 +539,71 @@ file write tab " SEs clustered by PSU. * p`dol'<`dol'0.10, ** p`dol'<`dol'0.05, 
 file write tab "`bs'end{table}" _n
 file close tab
 display as text "Table written to $out/main_results.tex"
+
+*==============================================================================
+* PART 6. FIGURE: effect outside NE (beta1) vs total NE effect (beta1+beta2)
+*   Uses the matrices R_<outcome> from Part 4 (no re-estimation):
+*     rows 1-2 = beta1 and SE, rows 5-6 = beta1+beta2 and SE
+*     column 5 = IHDS-II, column 6 = pooled IHDS-I + IHDS-II
+*==============================================================================
+local plab_vacc  "Vaccinations completed"
+local plab_whz   "Weight-for-height z-score"
+local plab_enrol "Currently enrolled"
+local plab_read  "Reading score (0-4)"
+local plab_math  "Math score (0-3)"
+
+clear
+set obs `= 4 * 2 * ($ncol - 4)'           // outcomes x {India, NE} x columns
+gen oid = .
+gen ne  = .
+gen col = .
+gen b   = .
+gen se  = .
+
+local r = 0
+local k = 0
+foreach o of local outcomes {
+    local ++k
+    label define olab `k' "`plab_`o''", add
+    forvalues c = 5/$ncol {
+        foreach g in 0 1 {                     // 0 = rest of India, 1 = NE
+            local ++r
+            local rb = cond(`g' == 0, 1, 5)    // matrix row of the estimate
+            replace oid = `k'                in `r'
+            replace ne  = `g'                in `r'
+            replace col = `c'                in `r'
+            replace b   = R_`o'[`rb', `c']   in `r'
+            replace se  = R_`o'[`rb'+1, `c'] in `r'
+        }
+    }
+}
+label values oid olab
+
+gen lo = b - 1.96 * se                         // 95% confidence interval
+gen hi = b + 1.96 * se
+
+* Vertical position of each estimate within a panel (top to bottom)
+gen ypos = .
+replace ypos = 4 if col == 5 & ne == 0         // Rest of India, IHDS-II
+replace ypos = 3 if col == 5 & ne == 1         // North-East,    IHDS-II
+replace ypos = 2 if col == 6 & ne == 0         // Rest of India, pooled
+replace ypos = 1 if col == 6 & ne == 1         // North-East,    pooled
+
+twoway ///
+    (rcap lo hi ypos if ne == 0, horizontal lcolor(navy)) ///
+    (scatter ypos b  if ne == 0, mcolor(navy) msymbol(O)) ///
+    (rcap lo hi ypos if ne == 1, horizontal lcolor(maroon)) ///
+    (scatter ypos b  if ne == 1, mcolor(maroon) msymbol(D)), ///
+    by(oid, xrescale cols(2) note("") legend(off) graphregion(color(white))) ///
+    xline(0, lpattern(dash) lcolor(gs8)) ///
+    ylabel(4 "Rest of India, IHDS-II" 3 "North-East, IHDS-II" ///
+           2 "Rest of India, pooled"  1 "North-East, pooled", ///
+           angle(0) labsize(small) nogrid) ///
+    yscale(range(0.5 4.5)) ytitle("") ///
+    xtitle("IV effect of one more year of delayed marriage") ///
+    subtitle(, size(small) fcolor(gs14))
+
+graph export "$out/fig_ne_effects.pdf", replace
+graph export "$out/fig_ne_effects.png", replace width(2400)
 
 log close
