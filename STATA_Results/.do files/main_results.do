@@ -58,6 +58,9 @@ global testvar "read"     // "read" (0-4) or "math" (0-3)
 
 log using "$out/main_results.log", replace text
 
+capture which require                 // needed by reghdfe 6.x
+if _rc net install require, ///
+    from("https://raw.githubusercontent.com/sergiocorreia/stata-require/master/src/")
 foreach p in ftools reghdfe ivreg2 ranktest ivreghdfe zscore06 {
     capture which `p'
     if _rc ssc install `p', replace
@@ -409,8 +412,10 @@ end
 capture program drop wnum
 program define wnum
     args fh x fmt
-    if missing(`x') file write `fh' " & "
-    else file write `fh' " & " `fmt' (`x')
+    local dol = char(36)
+    if missing(`x')  file write `fh' " & "
+    else if `x' < 0  file write `fh' " & `dol'" `fmt' (`x') "`dol'"  // true minus sign
+    else             file write `fh' " & " `fmt' (`x')
 end
 
 local lab_vacc  "Vaccinations completed"
@@ -430,10 +435,8 @@ file write tab " & (1) & (2) & (3) & (4) & (5)"
 if $ncol == 6 file write tab " & (6)"
 file write tab " `eol'" _n "Data & IHDS-I & IHDS-I & IHDS-II & IHDS-II & IHDS-II"
 if $ncol == 6 file write tab " & Pooled"
-file write tab " `eol'" _n "Method & OLS & IV & OLS & IV & IV"
-if $ncol == 6 file write tab " & IV"
-file write tab " `eol'" _n "NE interaction & & & & & Yes"
-if $ncol == 6 file write tab " & Yes"
+file write tab " `eol'" _n "Method & OLS & IV & OLS & IV & IV`dol'`bs'times`dol'NE"
+if $ncol == 6 file write tab " & IV`dol'`bs'times`dol'NE"
 file write tab " `eol' `bs'hline" _n
 
 * Panel A
@@ -474,7 +477,7 @@ foreach o of local outcomes {
     local ++i
     local P : word `i' of `panels'
     file write tab "`bs'multicolumn{`=$ncol+1'}{l}{`bs'textit{Panel `P': `lab_`o''}} `eol'" _n
-    file write tab "Age at marriage"
+    file write tab "Age at marriage`dol'^{`bs'dagger}`dol'"
     forvalues c = 1/$ncol {
         wcoef tab R_`o'[1,`c'] R_`o'[2,`c']
     }
@@ -518,18 +521,21 @@ foreach r in "District FE" "Caste FE" "Mother's age and height" {
     file write tab " `eol'" _n
 }
 file write tab "`bs'hline" _n "`bs'end{tabular}" _n
+local c56 = cond($ncol == 6, "(5)--(6)", "(5)")
+local tm  "`dol'`bs'times`dol'"
 file write tab "`bs'par`bs'vspace{2pt}`bs'parbox{`bs'textwidth}{`bs'scriptsize Notes: "
-file write tab "IV columns instrument age at marriage with age at menarche; column (5)"
-file write tab " also instruments age at marriage `dol'`bs'times`dol' NE with age at menarche `dol'`bs'times`dol' NE."
-file write tab " NE = Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and Assam."
-file write tab " Panel A reports the Kleibergen--Paap F in columns (2) and (4) and the"
-file write tab " Sanderson--Windmeijer F for each endogenous variable in columns (5)"
-if $ncol == 6 file write tab "--(6). Column (6) uses district-by-wave and caste-by-wave FE"
-file write tab ". Women married once and before age 40 (IHDS-II: aged 15--49)."
+file write tab "IV columns instrument age at marriage with age at menarche; in columns `c56',"
+file write tab " age at marriage `tm' NE is instrumented with age at menarche `tm' NE."
+file write tab " `dol'^{`bs'dagger}`dol'In columns `c56', the effect outside the North-East"
+file write tab " (NE: Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam);"
+file write tab " total NE effect = sum of the two rows. Panel A: Kleibergen--Paap F in (2) and (4),"
+file write tab " Sanderson--Windmeijer F in `c56'."
+if $ncol == 6 file write tab " Column (6): district-by-wave and caste-by-wave FE."
+file write tab " Women married once, before age 40 (IHDS-II: aged 15--49)."
 file write tab " Vaccinations: last two births since 2000 (IHDS-I), last birth since 2005 (IHDS-II)."
-file write tab " Child-level regressions also control for child age."
-file write tab " The four outcomes are the headline results of Chari et al. (2017), chosen before estimation."
-file write tab " Standard errors clustered by PSU in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}" _n
+file write tab " Child-level regressions control for child age."
+file write tab " Outcomes are the four headline results of Chari et al.`bs' (2017), chosen before estimation."
+file write tab " SEs clustered by PSU. * p`dol'<`dol'0.10, ** p`dol'<`dol'0.05, *** p`dol'<`dol'0.01.}" _n
 file write tab "`bs'end{table}" _n
 file close tab
 display as text "Table written to $out/main_results.tex"

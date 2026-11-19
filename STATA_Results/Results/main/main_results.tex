@@ -5,8 +5,7 @@
 \hline
  & (1) & (2) & (3) & (4) & (5) & (6) \\
 Data & IHDS-I & IHDS-I & IHDS-II & IHDS-II & IHDS-II & Pooled \\
-Method & OLS & IV & OLS & IV & IV & IV \\
-NE interaction & & & & & Yes & Yes \\ \hline
+Method & OLS & IV & OLS & IV & IV$\times$NE & IV$\times$NE \\ \hline
 \multicolumn{7}{l}{\textit{Panel A: First stage (dep. var.: age at marriage)}} \\
 Age at menarche &  & $ 0.439^{***}$ &  & $ 0.377^{***}$ & $ 0.374^{***}$ & $ 0.402^{***}$ \\
  &  & (0.018) &  & (0.016) & (0.017) & (0.013) \\
@@ -16,7 +15,7 @@ F-stat: age at marriage &  &  574.3 &  &  524.0 &  498.6 &  973.7 \\
 F-stat: age at marriage $\times$ NE &  &  &  &  &  511.5 &  996.5 \\
 Women &  &    31,547 &  &    33,595 &    33,595 &    65,142 \\ \hline
 \multicolumn{7}{l}{\textit{Panel B: Vaccinations completed}} \\
-Age at marriage & $ 0.008^{***}$ & $ 0.020^{**}$ & $ 0.007^{***}$ & $ 0.007$ & $ 0.008$ & $ 0.012^{*}$ \\
+Age at marriage$^{\dagger}$ & $ 0.008^{***}$ & $ 0.020^{**}$ & $ 0.007^{***}$ & $ 0.007$ & $ 0.008$ & $ 0.012^{*}$ \\
  & (0.001) & (0.009) & (0.001) & (0.012) & (0.012) & (0.007) \\
 Age at marriage $\times$ NE &  &  &  &  & $-0.016$ & $ 0.060$ \\
  &  &  &  &  & (0.047) & (0.047) \\
@@ -25,16 +24,16 @@ Total effect in NE &  &  &  &  & $-0.009$ & $ 0.072$ \\
 Observations &    15,351 &    15,344 &    13,576 &    13,527 &    13,527 &    28,871 \\
 Mean of dep. var. &  0.433 &  0.433 &  0.471 &  0.471 &  0.471 &  0.451 \\ \hline
 \multicolumn{7}{l}{\textit{Panel C: Weight-for-height z-score (under 5)}} \\
-Age at marriage & $ 0.002$ & $ 0.063$ & $ 0.009$ & $ 0.034$ & $ 0.023$ & $ 0.043$ \\
+Age at marriage$^{\dagger}$ & $ 0.002$ & $ 0.063$ & $ 0.009$ & $ 0.034$ & $ 0.023$ & $ 0.043$ \\
  & (0.006) & (0.046) & (0.006) & (0.075) & (0.078) & (0.040) \\
 Age at marriage $\times$ NE &  &  &  &  & $ 0.248$ & $ 0.279$ \\
  &  &  &  &  & (0.259) & (0.192) \\
 Total effect in NE &  &  &  &  & $ 0.271$ & $ 0.322^{*}$ \\
  &  &  &  &  & (0.248) & (0.190) \\
 Observations &    11,441 &    11,438 &     9,092 &     9,063 &     9,063 &    20,501 \\
-Mean of dep. var. & -0.296 & -0.296 & -0.410 & -0.410 & -0.410 & -0.347 \\ \hline
+Mean of dep. var. & $-0.296$ & $-0.296$ & $-0.410$ & $-0.410$ & $-0.410$ & $-0.347$ \\ \hline
 \multicolumn{7}{l}{\textit{Panel D: Currently enrolled (ages 6--18)}} \\
-Age at marriage & $ 0.009^{***}$ & $ 0.030^{***}$ & $ 0.005^{***}$ & $ 0.015^{***}$ & $ 0.015^{***}$ & $ 0.023^{***}$ \\
+Age at marriage$^{\dagger}$ & $ 0.009^{***}$ & $ 0.030^{***}$ & $ 0.005^{***}$ & $ 0.015^{***}$ & $ 0.015^{***}$ & $ 0.023^{***}$ \\
  & (0.001) & (0.006) & (0.001) & (0.005) & (0.005) & (0.004) \\
 Age at marriage $\times$ NE &  &  &  &  & $ 0.020$ & $ 0.006$ \\
  &  &  &  &  & (0.020) & (0.016) \\
@@ -43,7 +42,7 @@ Total effect in NE &  &  &  &  & $ 0.035^{*}$ & $ 0.029^{*}$ \\
 Observations &    45,863 &    45,807 &    40,462 &    40,354 &    40,354 &    86,161 \\
 Mean of dep. var. &  0.797 &  0.797 &  0.892 &  0.892 &  0.892 &  0.841 \\ \hline
 \multicolumn{7}{l}{\textit{Panel E: Reading score, 0--4 (ages 8--11)}} \\
-Age at marriage & $ 0.048^{***}$ & $ 0.073^{**}$ & $ 0.051^{***}$ & $ 0.045$ & $ 0.045$ & $ 0.061^{**}$ \\
+Age at marriage$^{\dagger}$ & $ 0.048^{***}$ & $ 0.073^{**}$ & $ 0.051^{***}$ & $ 0.045$ & $ 0.045$ & $ 0.061^{**}$ \\
  & (0.005) & (0.030) & (0.005) & (0.041) & (0.042) & (0.025) \\
 Age at marriage $\times$ NE &  &  &  &  & $-0.025$ & $-0.019$ \\
  &  &  &  &  & (0.186) & (0.085) \\
@@ -56,5 +55,5 @@ Caste FE & Yes & Yes & Yes & Yes & Yes & Yes \\
 Mother's age and height & Yes & Yes & Yes & Yes & Yes & Yes \\
 \hline
 \end{tabular}
-\par\vspace{2pt}\parbox{\textwidth}{\scriptsize Notes: IV columns instrument age at marriage with age at menarche; column (5) also instruments age at marriage $\times$ NE with age at menarche $\times$ NE. NE = Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and Assam. Panel A reports the Kleibergen--Paap F in columns (2) and (4) and the Sanderson--Windmeijer F for each endogenous variable in columns (5)--(6). Column (6) uses district-by-wave and caste-by-wave FE. Women married once and before age 40 (IHDS-II: aged 15--49). Vaccinations: last two births since 2000 (IHDS-I), last birth since 2005 (IHDS-II). Child-level regressions also control for child age. The four outcomes are the headline results of Chari et al. (2017), chosen before estimation. Standard errors clustered by PSU in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+\par\vspace{2pt}\parbox{\textwidth}{\scriptsize Notes: IV columns instrument age at marriage with age at menarche; in columns (5)--(6), age at marriage $\times$ NE is instrumented with age at menarche $\times$ NE. $^{\dagger}$In columns (5)--(6), the effect outside the North-East (NE: Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya, Assam); total NE effect = sum of the two rows. Panel A: Kleibergen--Paap F in (2) and (4), Sanderson--Windmeijer F in (5)--(6). Column (6): district-by-wave and caste-by-wave FE. Women married once, before age 40 (IHDS-II: aged 15--49). Vaccinations: last two births since 2000 (IHDS-I), last birth since 2005 (IHDS-II). Child-level regressions control for child age. Outcomes are the four headline results of Chari et al.\ (2017), chosen before estimation. SEs clustered by PSU. * p$<$0.10, ** p$<$0.05, *** p$<$0.01.}
 \end{table}
