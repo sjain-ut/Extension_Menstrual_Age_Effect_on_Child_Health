@@ -85,10 +85,22 @@ y_{ijt} = \beta_1 \widehat{AgeMar}_{jt} + \beta_2 \big(\widehat{AgeMar_{jt} \tim
 where $t \in \{2005, 2012\}$, and $\sigma_{dt}$ and $\lambda_{ct}$ are
 district-by-wave and caste-by-wave fixed effects. $\beta_1$ and $\beta_2$
 are constrained to be equal across waves.
-
+ 
 \section{Results}
 
-The results of the analysis are presented in Figure~\ref{fig:ne} and Table~\ref{tab:main}. From Table~\ref{tab:main} the results from IV regressions for IHDS-1 and IHDS-2 are virtually identical. The first stage estimates are consistent with the expected relationship between menarche and age at marriage with IHDS-2 noting a slightly weaker but statistically significant effect than IHDS-1. 
+\subsection{Updated Results}
+The results of the analysis are presented in Figure~\ref{fig:ne} and Table~\ref{tab:main}. From Table~\ref{tab:main} the results from IV regressions for IHDS-1 and IHDS-2 are virtually identical. The first stage estimates are consistent with the expected relationship between menarche and age at marriage with IHDS-2 noting a slightly weaker but statistically significant effect than IHDS-1; the difference between the two is \(-6.2\) percentage points (p.p.). \par
+
+Panel B of Table~\ref{tab:main} presents the first stage results for both IHDS-1 and IHDS-2 with the child outcome being \textit{vaccinations completed}. While the IHDS-1 data estimated that another year of delay in marriage increases the likelihood of completing vaccinations by approximately 2 p.p., the IHDS-2 data show a weaker and statistically insignificant effect resulting in a difference of \(-1.3\) p.p. between the two datasets. The standard errors also reflect this difference, with the IHDS-2 estimate having larger standard errors compared to IHDS-1. 
+
+Other outcomes like \textit{weight for height}, \textit{enrolled in school from ages 6 to 18} and \textit{reading scores} also show similar patterns, with IHDS-1 generally indicating stronger effects compared to IHDS-2. Additionally, the standard errors for IHDS-2 are consistently larger than those for IHDS-1, reflecting the weaker and less precise estimates in the IHDS-2 data. The large standard errors in IHDS-2 lead to confidence intervals that either include or are quite close to the IHDS-1 estimates, meaning we cannot ascertain whether the differences between the two datasets are statistically significant. 
+
+\subsection{North-East Region Results}
+For the North-East states, the effect of age at marriage on child outcomes is examined separately from the rest of India. The results for the North-East are presented in Figure~\ref{fig:ne} and columns 5 and 6 of Table~\ref{tab:main}. Column 5 shows the IV estimates only using IHDS-1, and column 6 pools both the datasets, hence, the rise in \textit{N} noted in Panel A. 
+
+Figure~\ref{fig:ne} specifically illustrates the results for the North-East region in comparison with the rest of the country. Rest of India estimates just include $\beta_1$ from equation~\eqref{eq:ne}, while the North-East estimates include both $\beta_1$ and $\beta_2$ from equation~\eqref{eq:pool}. The point estimates themselves differ from the rest of India, but the difference is neither statsitically nor economically significant. Additionally, the confidence intervals are wide and overlap with the rest of India estimates, indicating that the differences are not robust. 
+
+\input{STATA_Results/Results/main/main_results.tex}
 
 \begin{figure}[H]
 \centering
@@ -101,11 +113,9 @@ from equations~\eqref{eq:ne} and~\eqref{eq:pool}, i.e. columns (5) and (6) of
 Table~\ref{tab:main}. Bars are 95\% confidence intervals based on standard
 errors clustered by PSU.}
 \end{figure}
- 
-\input{STATA_Results/Results/main/main_results.tex}
 
 \section{Discussion and Limitations}
-
+yi?
 \section{Conclusion}
 
 
