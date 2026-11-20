@@ -22,13 +22,28 @@ from India}
 
 
 \section{Introduction}
-The original paper by \citet{chariCausalEffectMaternal2017} explored the relationship between maternal age at marriage and child wellbeing in India. The study utilized a comprehensive dataset to analyze how the timing of maternal marriage impacts various aspects of child health and development. This extension aims to build upon their findings by incorporating additional data sources, refining the methodological approach, and using updated data on child wellbeing and maternal characteristics. Since factors like income and education can directly affect age of marriage, the authors have controlled for these variables by using the age of menarche as an instrument for age of marriage. The authors have also controlled for other variables like maternal education, household income, and access to healthcare, which can influence child wellbeing.\par
+The original paper by \citet{chariCausalEffectMaternal2017} explored the relationship between maternal age at marriage and child wellbeing in India. The study utilized a comprehensive dataset to analyze how the timing of maternal marriage impacts various aspects of child health and development. This extension aims to build upon their findings by incorporating additional data sources, refining the methodological approach, and using updated data on child wellbeing and maternal characteristics. Since factors like income and education can directly affect age of marriage, the authors have controlled for these variables by using the age of menarche as an instrument for age of marriage. The authors have also controlled for other variables district and caste effects, which can influence child wellbeing.\par
 Initially, his paper will update the regressions run by the original authors using the updated dataset, which provides more recent data on child wellbeing and maternal characteristics. The updated analysis will allow us to assess whether the findings from the original study hold true in a more recent context and whether there have been any changes in the relationship between maternal age at marriage and child wellbeing over time. Additionally, this extension will explore the potential heterogeneity in the causal effect of maternal age at marriage on child wellbeing across different regions of India, with a specific focus on North-East Indian States. \par
 The extension will focus on the following research question: What is the difference in the causal effect of maternal age at marriage on child well-being in North-East Indian States? The North-East region of India has unique socio-cultural and economic characteristics, specifically the prevalence of matrilineal systems in Khasi and Garo communities, that may influence the relationship between maternal age at marriage and child wellbeing \citep{mal_empowering_2024}. By examining this specific region, we aim to provide a more nuanced understanding of how maternal age at marriage affects child health outcomes in different contexts within India. However, the North-Eastern states of India have smaller populations and limited data availability, which may pose challenges in terms of sample size and representativeness. Additionally, the region's geographical separation from the rest of India has contributed to less attention to developmental policies and programs, which could weaken the effect of matrilineality that this extension aims to explore. The findings from this extension will contribute to the literature on maternal age at marriage and child wellbeing and may inform policy interventions aimed at improving child health outcomes in North-East India.
 
 \section{Data}
 For this study, the India Human Development Survey (IHDS) package will be used. The surveys are collected by the National Council of Applied Economic Research (NCAER) and the University of Maryland \citet{desai_india_2018}. The IHDS is a nationally representative, multi-topic survey that collects data on various aspects of human development, including health, education, employment, and social capital. The survey covers both rural and urban areas across all states and union territories of India. The IHDS provides a rich source of information for analyzing the relationship between maternal age at marriage and child wellbeing, as it includes detailed data on household characteristics, maternal health, child health outcomes, and socio-economic factors.\par
-The original authors used IHDS 1 conducted in 2005 \citep{Desai2008-si}. This extension will use both IHDS 1 and IHDS 2 conducted in 2011-12 \citep{desai_india_2018}. The IHDS 2 survey provides updated information on child health outcomes, maternal characteristics, and household socio-economic status, allowing for a more comprehensive analysis of the relationship between maternal age at marriage and child wellbeing over time. By utilizing both waves of the IHDS, we can examine potential changes in the causal effect of maternal age at marriage on child wellbeing and assess whether the findings from the original study hold true in a more recent context. The main difference between the two datasets is that IHDS 2 has a larger sample size consisting of 33,595 women as compared to the 31,547 in IHDS 1. 
+The original authors used IHDS 1 conducted in 2005 \citep{Desai2008-si}. This extension will use both IHDS 1 and IHDS 2 conducted in 2011-12 \citep{desai_india_2018}. The IHDS 2 survey provides updated information on child health outcomes, maternal characteristics, and household socio-economic status, allowing for a more comprehensive analysis of the relationship between maternal age at marriage and child wellbeing over time. By utilizing both waves of the IHDS, we can examine potential changes in the causal effect of maternal age at marriage on child wellbeing and assess whether the findings from the original study hold true in a more recent context. \par
+Our IHDS-1 sample contains 32,330 women who married once and before age 40:
+18,379 with some education, 11,463 with none, and 2,488 uneducated women
+who married before menarche (the ``child bride'' sample of
+\citet{chariCausalEffectMaternal2017}). The corresponding IHDS-2 samples are
+22,216, 10,331 and 2,192. Educated women marry later on average (18.9 years
+in IHDS-2) than uneducated women (17.1), and uneducated women who married
+before menarche marry at 12.1 years on average, although they begin living
+with their husbands at 15.1. Mean age at menarche is close to 14 in all
+groups (13.7--14.7), with a standard deviation of about 1.4 years, which is
+the variation the instrument uses. Between the two waves, mean nominal
+monthly per capita consumption more than doubled (e.g.\ from 663 to 1,607
+rupees for uneducated women), and the women are older in IHDS-2 (36.3 vs
+33.9 years for uneducated women), reflecting re-interviewed panel
+households.\footnote{Full descriptive statistics for both waves are
+available in the replication files.}
 
 
 
@@ -93,7 +108,7 @@ Panel A of Table~\ref{tab:main} reports the first stage. In IHDS-1, a one-year l
 
 Panels B--E report OLS and IV estimates. In both waves, IV estimates exceed OLS for most outcomes (e.g.\ enrolment: 0.009 vs 0.030 in IHDS-1), consistent with measurement error in reported age at marriage attenuating OLS, and with the IV recovering a local effect for women whose marriage timing responds to puberty. The IHDS-1 IV estimates reproduce the original findings: one more year of delayed marriage raises the probability of full vaccination by 2 percentage points (p.p.) and current enrolment by 3 p.p., and raises reading scores by 0.07 levels.
 
-In IHDS-2, IV point estimates are smaller and, apart from enrolment, lessprecise. The enrolment effect remains significant at the 1\% level at 1.5 p.p.,half its IHDS-1 size. The vaccination (0.7 p.p.) and reading (0.045) effects are no longer significant, and weight-for-height shows no detectable effect in either wave. The differences between waves are themselves imprecise: for vaccinations the gap of 1.3 p.p. has an approximate standard error of 1.5 p.p., and for enrolment the gap of 1.5 p.p. is only borderline significant (approximately $p \approx 0.06$).
+In IHDS-2, IV point estimates are smaller and, apart from enrolment, less precise. The enrolment effect remains significant at the 1\% level at 1.5 p.p., half its IHDS-1 size. The vaccination (0.7 p.p.) and reading (0.045) effects are no longer significant, and weight-for-height shows no detectable effect in either wave. The differences between waves are themselves imprecise: for vaccinations the gap of 1.3 p.p. has an approximate standard error of 1.5 p.p., and for enrolment the gap of 1.5 p.p. is only borderline significant (approximately $p \approx 0.06$).
 
 \subsection{North-East}
 Columns 5 and 6 allow the effect to differ in the North-East through the interaction in   equations~\eqref{eq:ne} (IHDS-2) and~\eqref{eq:pool} (both waves pooled). The instrument behaves similarly in the North-East: the first-stage interaction is small and insignificant (0.081, SE 0.089), and both F-statistics exceed 490.
@@ -120,15 +135,30 @@ Second, there may be changes in the socioeconomic environment and access to heal
 This does not mean that the observed effect is the true effect, but rather a failure of age of menarche as a valid instrument as commencement of puberty in girls may not be a determining factor for age of marriage as it was assumed to be. 
 
 The North-East estimates are underpowered. With a 5\% two-sided test and 80\% power, the minimum detectable North-East difference ($2.8 \times SE(\hat\beta_2)$) in enrolment is 5.6 percentage points in IHDS-2 (4.5 when pooled), nearly four times the 1.5 percentage-point effect estimated for the rest of India. The absence of a significant interaction, therefore, does not show that the effect of age at marriage is the same in the North-East; plausible differences are simply too small to detect with roughly 1,600 North-Eastern women.
-It should also be considered that the North-East region does not represent a monoculture but shows significant variation across different states and communities. The North-East data is therefore heterogeneous, and the observed effects may not be representative of the entire region. For example, not all states are equally represented in the sample, and Assam the largest state in the North-East, may have a disproportionate influence on the overall estimates. Moreover, as discussed previously, IHDS-2 showed weaker estimates due to a weaker IV, so similarly, the North-East estimates may be affected by the validity of the instrument in that region as well ($\text{Age at Menarche} \times NE_{IHDS-2, IV \times NE} = 0.81, SE = 0.089$). 
+These patterns do not indicate that age at menarche has stopped working as an
+instrument: in IHDS-2 it still shifts age at marriage by 0.38 years per year
+(F = 524), and in the North-East the first-stage interaction is small and
+positive (0.081, SE 0.089). Two concerns are nonetheless important. First,
+the IV estimates a local effect for women whose marriage timing follows
+puberty; as child marriage declines, this group becomes smaller and may
+differ from the earlier one, so the IHDS-1 and IHDS-2 estimates need not
+describe the same women. Second, the exclusion restriction cannot be tested:
+earlier menarche partly reflects better childhood nutrition and household
+wealth \citep{fieldEarlyMarriageAge2008}, which could affect a woman's children
+directly. Controlling for mother's height absorbs some but not all of this,
+a limitation shared with \citet{chariCausalEffectMaternal2017}. Recall error
+in age at menarche, which grows with time since puberty \citep{mustRecallEarlyMenstrual2002},
+is likely larger in IHDS-2, where women are older, and would attenuate the
+first stage.
 
 \section{Conclusion}
+This paper revisits \citet{chariCausalEffectMaternal2017}, who use age at
+menarche as an instrument for women's age at marriage, and asks whether their findings hold in a later survey wave (IHDS-2, 2011--12) and whether the effect differs in North-East India. Using IHDS-1, their main estimates: a first stage of 0.439 (against 0.445 in the original) and a 2.0 percentage-point effect of one more year of delayed marriage on full vaccination were reproduced. \par
+In IHDS-2 the instrument remains strong, and the effect on school enrolment persists at about half its earlier size (1.5 p.p.); effects on vaccinations and reading scores are smaller and no longer significant. Possible explanations include higher baseline enrolment and the expansion of public health services such as ASHA workers under the National Rural Health Mission \citep{WaybackMachine2009}, which may have made child outcomes less dependent on the mother's own position in the household. However, the differences between waves are imprecise, and we cannot distinguish a genuine decline from reduced precision. \par
+No statistically significant difference between the North-East and
+the rest of India were found, but the estimates are imprecise: the minimum detectable difference in enrolment is 5.6 percentage points, nearly four times the effect elsewhere. The North-East results shoul be read as inconclusive rather than as evidence of a similar effect. \par
+To the extent that the enrolment effect persists, later marriage remains associated with better schooling outcomes for children, which is consistent with the aims of the Prohibition of Child Marriage Act (2006). However, our estimates apply to women whose marriage timing follows puberty, and they do not compare the cost of delaying marriage with alternative policies, so they do not on their own justify any particular programme.
 
-
-\section{Appendix}
-\input{STATA_Results/Results/IHDS_1/table1_IHDS1.tex}
-
-\input{STATA_Results/Results/IHDS_2/table1_ihds2_India.tex}
 
 \section{Acknowledgements}
 Claude, by Anthropic AI, was used to generate STATA code for the analysis. The author would like to thank the original authors of the paper for their valuable insights and contributions to this extension.
